@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أشرف | فني صيانة وإلكترونيات ومصمم UI</title>
+  <!-- خط Cairo العربي الاحترافي -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #070d19;
+      --surface: #0f1a2e;
+      --surface-hover: #152542;
+      --primary: #00d4ff;
+      --primary-dark: #009ec2;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(0, 212, 255, 0.16);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* الشريط العلوي */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 13, 25, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* الواجهة الرئيسية */
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+      background: radial-gradient(circle at top center, rgba(0, 212, 255, 0.14), transparent 55%);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(0, 212, 255, 0.1);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: 0.25s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #06101f;
+    }
+
+    .btn-primary:hover {
+      background: #33ddff;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-hover);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* الأقسام العامة */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .section-title h2 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* الشبكة والبطاقات */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: 0.25s;
+    }
+
+    .card:hover {
+      background: var(--surface-hover);
+      border-color: rgba(0, 212, 255, 0.4);
+      transform: translateY(-4px);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-top: 8px;
+    }
+
+    .card ul li::before {
+      content: "• ";
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    /* قسم الشهادات */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .cert-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      transition: 0.25s;
+    }
+
+    .cert-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    .cert-card h4 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .cert-card span {
+      font-size: 0.85rem;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .cert-link {
+      font-size: 0.88rem;
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--primary);
+      padding-bottom: 2px;
+    }
+
+    /* قسم التواصل */
+    .contact-box {
+      background: linear-gradient(135deg, #0f1a2e 0%, #0b2239 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="brand">
+          <!-- ضع صورة الشعار في نفس المجلد باسم logo.png -->
+          <img src="logo.png" alt="Logo" class="brand-logo" onerror="this.style.display='none'" />
+          أشرف <span>Tech</span>
+        </a>
+        <div class="nav-links">
+          <a href="#skills">الخبرات</a>
+          <a href="#portfolio">معرض الأعمال</a>
+          <a href="#certificates">الشهادات</a>
+          <a href="#contact">تواصل معي</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- الواجهة الرئيسية -->
+  <section class="hero">
+    <div class="container">
+      <div class="badge">متاح للفرص الوظيفية والمشاريع التقنية</div>
+      <h1>أشرف <span>|</span> فني صيانة وإلكترونيات ومصمم UI</h1>
+      <p>
+        متخصص في تشخيص وصيانة الهواتف الذكية (Apple، Samsung، Xiaomi)، تصوير المنتجات التجاري،
+        تصميم واجهات التطبيقات، مع خبرة عملية في المبيعات وخدمة العملاء.
+      </p>
+      <div class="hero-actions">
+        <!-- استبدل الرابط برابط ملف السيرة الذاتية PDF من Google Drive -->
+        <a href="ضع-رابط-السيرة-الذاتية-هنا" target="_blank" class="btn btn-primary">تحميل السيرة الذاتية (CV)</a>
+        <a href="#contact" class="btn btn-outline">تواصل معي</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم الخبرات والمهارات -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-title">
+        <h2>الخبرات والمهارات</h2>
+        <p>خبرة عملية تجمع بين التقنية، الإبداع البصري، والتعامل مع العملاء</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>صيانة وبرمجة الهواتف</h3>
+          <ul>
+            <li>استبدال الشاشات الكاملة والزجاج الأمامي</li>
+            <li>تغيير البطاريات ومنافذ الشحن</li>
+            <li>إصلاح أعطال اللوحة الأم (IC)</li>
+            <li>خبرة بأجهزة Apple وSamsung وXiaomi</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>تصوير المنتجات وتصميم UI</h3>
+          <ul>
+            <li>تصوير تجاري احترافي للمنتجات بالجوال</li>
+            <li>تصميم واجهات تطبيقات ومواقع عصرية</li>
+            <li>إدارة المحتوى لمنصات التواصل الاجتماعي</li>
+            <li>تطوير مشاريع الويب والتجارة الإلكترونية</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>المبيعات وخدمة العملاء</h3>
+          <ul>
+            <li>خبرة في متاجر الإلكترونيات والعمل السريع</li>
+            <li>إقناع العملاء وترشيح الحلول المناسبة</li>
+            <li>تنظيم العمل وتحقيق الأهداف اليومية</li>
+            <li>تواصل احترافي مع الشركات والمتاجر</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم معرض الأعمال -->
+  <section id="portfolio">
+    <div class="container">
+      <div class="section-title">
+        <h2>معرض الأعمال</h2>
+        <p>نماذج من مشاريعي في الصيانة، التصوير التجاري، وتصميم الواجهات</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>صيانة الأجهزة الذكية</h3>
+          <p>توثيق عمليات إصلاح دقيقة لشاشات وبطاريات وأعطال لوحات الهواتف بجودة عالية وسرعة تنفيذ.</p>
+        </div>
+        <div class="card">
+          <h3>تصوير المنتجات التجاري</h3>
+          <p>لقطات تسويقية واضحة وجذابة للإلكترونيات والمنتجات لرفع مبيعات المتاجر على الإنترنت.</p>
+        </div>
+        <div class="card">
+          <h3>واجهات UI ومتجر إلكتروني</h3>
+          <p>تصميم واجهة متجر إلكتروني عصري للإلكترونيات متجاوب مع شاشات الجوال وسهل التصفح.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم الشهادات -->
+  <section id="certificates">
+    <div class="container">
+      <div class="section-title">
+        <h2>الشهادات والاعتمادات</h2>
+        <p>أكثر من 70 شهادة وشارة تدريبية من منصات عالمية معتمدة</p>
+      </div>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <h4>Google Skills & Cloud</h4>
+          <span>السحابة والذكاء الاصطناعي والأمن السيبراني</span>
+          <a href="ضع-رابط-مجلد-الشهادات-هنا" target="_blank" class="cert-link">عرض الشهادات</a>
+        </div>
+        <div class="cert-card">
+          <h4>HP LIFE</h4>
+          <span>إدارة الأعمال والمبيعات وريادة الأعمال</span>
+          <a href="ضع-رابط-مجلد-الشهادات-هنا" target="_blank" class="cert-link">عرض الشهادات</a>
+        </div>
+        <div class="cert-card">
+          <h4>Samsung</h4>
+          <span>التقنية والصيانة والمهارات الرقمية</span>
+          <a href="ضع-رابط-مجلد-الشهادات-هنا" target="_blank" class="cert-link">عرض الشهادات</a>
+        </div>
+        <div class="cert-card">
+          <h4>UniAthena & TikTok Academy</h4>
+          <span>التسويق الرقمي وتطوير المهارات</span>
+          <a href="ضع-رابط-مجلد-الشهادات-هنا" target="_blank" class="cert-link">عرض الشهادات</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم التواصل -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <h2>تواصل معي الآن</h2>
+        <p>يسعدني التواصل مع الشركات والمتاجر لفرص العمل، الصيانة، أو المشاريع الرقمية.</p>
+        <div class="hero-actions">
+          <!-- استبدل الرقم برقمك الدولي بدون + أو أصفار -->
+          <a href="https://wa.me/966XXXXXXXXX" target="_blank" class="btn btn-primary">تواصل واتساب</a>
+          <a href="ضع-رابط-لينكدإن-هنا" target="_blank" class="btn btn-outline">حساب LinkedIn</a>
+          <a href="mailto:example@email.com" class="btn btn-outline">البريد الإلكتروني</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2026 أشرف Tech — جميع الحقوق محفوظة
+    </div>
+  </footer>
+
+</body>
+</html>
