@@ -7,7 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-
   <style>
     :root {
       --bg: #070d19;
@@ -19,286 +18,51 @@
       --border: rgba(0, 212, 255, 0.18);
       --radius: 16px;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', sans-serif;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
     html { scroll-behavior: smooth; }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-
-    .container {
-      width: 92%;
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(7, 13, 25, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 0;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.1rem;
-      color: var(--text);
-      text-decoration: none;
-    }
-
+    body { background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+    .container { width: 92%; max-width: 1120px; margin: 0 auto; }
+    header { position: sticky; top: 0; z-index: 100; background: rgba(7, 13, 25, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; color: var(--text); text-decoration: none; }
     .brand span { color: var(--primary); }
-
-    .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      object-fit: contain;
-      background: #ffffff;
-      padding: 3px;
-      border: 1px solid var(--border);
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-
+    .brand-logo { width: 40px; height: 40px; border-radius: 10px; object-fit: contain; background: #fff; padding: 3px; border: 1px solid var(--border); }
+    .nav-right { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 14px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 600; }
     .nav-links a:hover { color: var(--primary); }
-
-    .lang-btn {
-      background: var(--surface);
-      color: var(--primary);
-      border: 1px solid var(--primary);
-      border-radius: 10px;
-      padding: 6px 12px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .hero {
-      padding: 64px 0 48px;
-      text-align: center;
-      background: radial-gradient(circle at top center, rgba(0, 212, 255, 0.14), transparent 55%);
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 6px 16px;
-      border-radius: 999px;
-      background: rgba(0, 212, 255, 0.1);
-      border: 1px solid var(--border);
-      color: var(--primary);
-      font-size: 0.88rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.85rem, 4.5vw, 2.9rem);
-      font-weight: 800;
-      line-height: 1.3;
-      margin-bottom: 14px;
-    }
-
+    .lang-btn { background: var(--surface); color: var(--primary); border: 1px solid var(--primary); border-radius: 10px; padding: 6px 12px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .hero { padding: 64px 0 48px; text-align: center; background: radial-gradient(circle at top center, rgba(0, 212, 255, 0.14), transparent 55%); }
+    .badge { display: inline-block; padding: 6px 16px; border-radius: 999px; background: rgba(0, 212, 255, 0.1); border: 1px solid var(--border); color: var(--primary); font-size: 0.88rem; font-weight: 700; margin-bottom: 16px; }
+    .hero h1 { font-size: clamp(1.85rem, 4.5vw, 2.9rem); font-weight: 800; line-height: 1.3; margin-bottom: 14px; }
     .hero h1 span { color: var(--primary); }
-
-    .hero p {
-      max-width: 760px;
-      margin: 0 auto 24px;
-      color: var(--muted);
-      font-size: 1.03rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 22px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      text-decoration: none;
-      transition: 0.2s;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #06101f;
-    }
-
-    .btn-outline {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
+    .hero p { max-width: 760px; margin: 0 auto 24px; color: var(--muted); font-size: 1.03rem; }
+    .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 22px; border-radius: 12px; font-weight: 700; font-size: 0.95rem; text-decoration: none; border: none; cursor: pointer; transition: 0.2s; }
+    .btn-primary { background: var(--primary); color: #06101f; }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
     section { padding: 48px 0; }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    .section-title h2 {
-      font-size: 1.75rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .section-title p {
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-    }
-
-    .card h3 {
-      font-size: 1.12rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-      color: var(--primary);
-    }
-
-    .card p, .card li {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .card ul {
-      list-style: none;
-      margin-top: 6px;
-    }
-
-    .card ul li::before {
-      content: "• ";
-      color: var(--primary);
-      font-weight: bold;
-    }
-
-    .cert-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
-    }
-
-    .cert-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .cert-issuer {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .cert-card h4 {
-      font-size: 1rem;
-      line-height: 1.4;
-    }
-
-    .cert-meta {
-      font-size: 0.8rem;
-      color: var(--muted);
-      word-break: break-word;
-    }
-
-    .cert-link {
-      align-self: flex-start;
-      font-size: 0.85rem;
-      color: var(--text);
-      text-decoration: none;
-      border-bottom: 1px dashed var(--primary);
-    }
-
-    .contact-box {
-      background: linear-gradient(135deg, #0f1a2e 0%, #0b2239 100%);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 36px 22px;
-      text-align: center;
-    }
-
-    .contact-box p {
-      color: var(--muted);
-      margin: 8px 0 20px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 22px 0;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
+    .section-title { text-align: center; margin-bottom: 28px; }
+    .section-title h2 { font-size: 1.75rem; font-weight: 800; margin-bottom: 6px; }
+    .section-title p { color: var(--muted); font-size: 0.94rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+    .card h3 { font-size: 1.12rem; font-weight: 700; margin-bottom: 10px; color: var(--primary); }
+    .card p, .card li { color: var(--muted); font-size: 0.92rem; }
+    .card ul { list-style: none; margin-top: 6px; }
+    .card ul li::before { content: "• "; color: var(--primary); font-weight: bold; }
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .cert-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .cert-issuer { font-size: 0.82rem; font-weight: 700; color: var(--primary); }
+    .cert-card h4 { font-size: 1rem; line-height: 1.4; }
+    .cert-meta { font-size: 0.8rem; color: var(--muted); word-break: break-word; }
+    .cert-link { align-self: flex-start; font-size: 0.85rem; color: var(--text); text-decoration: none; border-bottom: 1px dashed var(--primary); }
+    .contact-box { background: linear-gradient(135deg, #0f1a2e 0%, #0b2239 100%); border: 1px solid var(--border); border-radius: 20px; padding: 36px 22px; text-align: center; }
+    .contact-box p { color: var(--muted); margin: 8px 0 20px; word-break: break-word; }
+    footer { text-align: center; padding: 22px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; }
   </style>
 </head>
 <body>
-
   <header>
     <div class="container">
       <nav>
@@ -331,8 +95,8 @@
         تشخيص وصيانة الهواتف الذكية (iPhone، Samsung، Android: Huawei، Vivo، Oppo، Xiaomi، Tecno، Itel)، تصوير منتجات تجاري، تصميم واجهات تطبيقات، ودعم فني ومبيعات.
       </p>
       <div class="hero-actions">
-        <a href="cv.pdf" target="_blank" class="btn btn-primary" data-ar="تحميل السيرة الذاتية (CV)" data-en="Download CV (PDF)">تحميل السيرة الذاتية (CV)</a>
-        <a href="https://wa.me/966537285415?s=t" target="_blank" class="btn btn-outline" data-ar="تواصل واتساب" data-en="WhatsApp">تواصل واتساب</a>
+        <a href="cv.pdf" target="_blank" rel="noopener" class="btn btn-primary" data-ar="تحميل السيرة الذاتية (CV)" data-en="Download CV (PDF)">تحميل السيرة الذاتية (CV)</a>
+        <a href="https://wa.me/966537285415?s=t" target="_blank" rel="noopener" class="btn btn-outline" data-ar="تواصل واتساب" data-en="WhatsApp">تواصل واتساب</a>
       </div>
     </div>
   </section>
@@ -401,96 +165,38 @@
         <h2 data-ar="الشهادات والاعتمادات" data-en="Certificates & Badges">الشهادات والاعتمادات</h2>
         <p data-ar="شهادات وشارات موثقة من منصات عالمية" data-en="Verified certificates and badges from global platforms">شهادات وشارات موثقة من منصات عالمية</p>
       </div>
-
       <div class="cert-grid">
         <div class="cert-card">
           <div>
-            <div class="cert-issuer">IBM SkillsBuild</div>
-            <h4>Cybersecurity Fundamentals</h4>
-            <div class="cert-meta">Issued: Dec 08, 2026</div>
+            <div class="cert-issuer">Credly</div>
+            <h4>Verified Digital Badges Profile</h4>
+            <div class="cert-meta">IBM SkillsBuild & partner credentials</div>
           </div>
-          <a href="https://www.credly.com/badges/4a34e8dc-37ab-4659-93d5-1508c5096f82" target="_blank" class="cert-link">Verify on Credly</a>
+          <a href="https://www.credly.com/users/ashraf-ameen.f65ae48d" target="_blank" rel="noopener" class="cert-link">View Credly Profile</a>
         </div>
-
         <div class="cert-card">
           <div>
             <div class="cert-issuer">HubSpot Academy</div>
             <h4>Social Media Marketing II Certified</h4>
-            <div class="cert-meta">Dec 8, 2026 – Jan 6, 2029 • ID: 0766510cdcfb462dac5ee8f5121ca0ad</div>
+            <div class="cert-meta">ID: 0766510cdcfb462dac5ee8f5121ca0ad</div>
           </div>
-          <a href="#contact" class="cert-link">Certification ID</a>
+          <a href="#contact" class="cert-link">Request Verification</a>
         </div>
-
         <div class="cert-card">
           <div>
-            <div class="cert-issuer">Google Cloud</div>
-            <h4>Create Your First Gemini Application</h4>
-            <div class="cert-meta">AI Skill Badge • Introductory</div>
+            <div class="cert-issuer">Google Cloud & Workspace</div>
+            <h4>AI, Gemini, Cloud & Security Badges</h4>
+            <div class="cert-meta">Completion & skill badges</div>
           </div>
-          <a href="#contact" class="cert-link">Skill Badge</a>
+          <a href="#contact" class="cert-link">Request Verification</a>
         </div>
-
         <div class="cert-card">
           <div>
-            <div class="cert-issuer">HP LIFE / HP Foundation</div>
-            <h4>Introduction to Cybersecurity Awareness</h4>
-            <div class="cert-meta">11/27/2026 • Serial: 1549a031-d643-40dc-b2b8-c80acd2c5df9</div>
+            <div class="cert-issuer">HP LIFE & UniAthena / CIQ</div>
+            <h4>Business, Marketing, Safety & Supply Chain</h4>
+            <div class="cert-meta">Verified serial & blockchain IDs</div>
           </div>
-          <a href="#contact" class="cert-link">Serial Verified</a>
-        </div>
-
-        <div class="cert-card">
-          <div>
-            <div class="cert-issuer">HP LIFE / HP Foundation</div>
-            <h4>IT for Business Success</h4>
-            <div class="cert-meta">11/28/2026 • Serial: 13104f33-cc4b-4c4f-9e2c-bd4ab9c6770a</div>
-          </div>
-          <a href="#contact" class="cert-link">Serial Verified</a>
-        </div>
-
-        <div class="cert-card">
-          <div>
-            <div class="cert-issuer">HP LIFE / HP Foundation</div>
-            <h4>Selling Online</h4>
-            <div class="cert-meta">11/27/2026 • Serial: 9ceb5e06-cc07-4d80-aadb-2ce976801aca</div>
-          </div>
-          <a href="#contact" class="cert-link">Serial Verified</a>
-        </div>
-
-        <div class="cert-card">
-          <div>
-            <div class="cert-issuer">HP LIFE / HP Foundation</div>
-            <h4>Social Media Marketing</h4>
-            <div class="cert-meta">11/28/2026 • Serial: 2c9a7c55-ce16-48d5-9e2c-58f31bb6cd9b</div>
-          </div>
-          <a href="#contact" class="cert-link">Serial Verified</a>
-        </div>
-
-        <div class="cert-card">
-          <div>
-            <div class="cert-issuer">HP LIFE / HP Foundation</div>
-            <h4>Strategic Planning in the AI Age</h4>
-            <div class="cert-meta">11/27/2026 • Serial: c0a701d2-bb52-44dd-9cdf-00d8750da4df</div>
-          </div>
-          <a href="#contact" class="cert-link">Serial Verified</a>
-        </div>
-
-        <div class="cert-card">
-          <div>
-            <div class="cert-issuer">UniAthena & CIQ (UK)</div>
-            <h4>Basics of Occupational Safety</h4>
-            <div class="cert-meta">Dec 07, 2026 • Blockchain ID: 7570-2559-6945</div>
-          </div>
-          <a href="#contact" class="cert-link">Blockchain ID</a>
-        </div>
-
-        <div class="cert-card">
-          <div>
-            <div class="cert-issuer">UniAthena & CIQ (UK)</div>
-            <h4>Basics of E-Supply Chain</h4>
-            <div class="cert-meta">Dec 09, 2026 • Blockchain ID: 8979-6086-8247</div>
-          </div>
-          <a href="#contact" class="cert-link">Blockchain ID</a>
+          <a href="#contact" class="cert-link">Request Verification</a>
         </div>
       </div>
     </div>
@@ -500,11 +206,12 @@
     <div class="container">
       <div class="contact-box">
         <h2 data-ar="تواصل معي" data-en="Get in Touch">تواصل معي</h2>
-        <p>Riyadh, Saudi Arabia • +966537285415 • tech.advanced1.8.a@gmail.com</p>
+        <p>Riyadh, Saudi Arabia • +966537285415 • ashraf.1.28.9.ve@gmail.com</p>
         <div class="hero-actions">
-          <a href="https://wa.me/966537285415?s=t" target="_blank" class="btn btn-primary">WhatsApp</a>
-          <a href="https://www.linkedin.com/in/ashraf-ameen-6136a6451" target="_blank" class="btn btn-outline">LinkedIn</a>
-          <a href="mailto:tech.advanced1.8.a@gmail.com" class="btn btn-outline">Email</a>
+          <a href="https://wa.me/966537285415?s=t" target="_blank" rel="noopener" class="btn btn-primary">WhatsApp</a>
+          <a href="https://www.linkedin.com/in/ashraf-ameen-6136a6451" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+          <a href="mailto:ashraf.1.28.9.ve@gmail.com?subject=Job%20Opportunity%20-%20Ashraf%20Tech" class="btn btn-outline">Email</a>
+          <button type="button" class="btn btn-outline" onclick="copyEmail()">Copy Email</button>
         </div>
       </div>
     </div>
@@ -525,7 +232,10 @@
         el.innerHTML = el.getAttribute('data-' + currentLang);
       });
     }
+    function copyEmail() {
+      navigator.clipboard?.writeText('ashraf.1.28.9.ve@gmail.com');
+      alert('Copied: ashraf.1.28.9.ve@gmail.com');
+    }
   </script>
-
 </body>
 </html>
