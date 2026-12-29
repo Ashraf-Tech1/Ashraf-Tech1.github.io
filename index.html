@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>أشرف | فني صيانة وإلكترونيات ومصمم UI</title>
-  <!-- خط Cairo العربي الاحترافي -->
+  <title>Ashraf Amen | فني صيانة وإلكترونيات ومصمم UI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -15,10 +14,9 @@
       --surface: #0f1a2e;
       --surface-hover: #152542;
       --primary: #00d4ff;
-      --primary-dark: #009ec2;
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --border: rgba(0, 212, 255, 0.16);
+      --border: rgba(0, 212, 255, 0.18);
       --radius: 16px;
     }
 
@@ -29,9 +27,7 @@
       font-family: 'Cairo', sans-serif;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       background-color: var(--bg);
@@ -42,16 +38,15 @@
 
     .container {
       width: 92%;
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
-    /* الشريط العلوي */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(7, 13, 25, 0.88);
+      background: rgba(7, 13, 25, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -60,7 +55,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 0;
+      padding: 12px 0;
       gap: 12px;
       flex-wrap: wrap;
     }
@@ -70,45 +65,58 @@
       align-items: center;
       gap: 10px;
       font-weight: 800;
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       color: var(--text);
       text-decoration: none;
     }
 
-    .brand span {
-      color: var(--primary);
-    }
+    .brand span { color: var(--primary); }
 
     .brand-logo {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
-      object-fit: cover;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 3px;
       border: 1px solid var(--border);
-      background: var(--surface);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
     .nav-links {
       display: flex;
-      gap: 18px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
-      transition: 0.2s;
     }
 
-    .nav-links a:hover {
+    .nav-links a:hover { color: var(--primary); }
+
+    .lang-btn {
+      background: var(--surface);
       color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
     }
 
-    /* الواجهة الرئيسية */
     .hero {
-      padding: 72px 0 56px;
+      padding: 64px 0 48px;
       text-align: center;
       background: radial-gradient(circle at top center, rgba(0, 212, 255, 0.14), transparent 55%);
     }
@@ -120,33 +128,31 @@
       background: rgba(0, 212, 255, 0.1);
       border: 1px solid var(--border);
       color: var(--primary);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-size: clamp(1.85rem, 4.5vw, 2.9rem);
       font-weight: 800;
       line-height: 1.3;
       margin-bottom: 14px;
     }
 
-    .hero h1 span {
-      color: var(--primary);
-    }
+    .hero h1 span { color: var(--primary); }
 
     .hero p {
-      max-width: 720px;
-      margin: 0 auto 28px;
+      max-width: 760px;
+      margin: 0 auto 24px;
       color: var(--muted);
-      font-size: 1.08rem;
+      font-size: 1.03rem;
     }
 
     .hero-actions {
       display: flex;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -154,24 +160,17 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 12px 26px;
+      padding: 11px 22px;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.95rem;
       text-decoration: none;
-      transition: 0.25s;
-      cursor: pointer;
+      transition: 0.2s;
     }
 
     .btn-primary {
       background: var(--primary);
       color: #06101f;
-    }
-
-    .btn-primary:hover {
-      background: #33ddff;
-      transform: translateY(-2px);
     }
 
     .btn-outline {
@@ -180,56 +179,39 @@
       border: 1px solid var(--border);
     }
 
-    .btn-outline:hover {
-      background: var(--surface-hover);
-      border-color: var(--primary);
-      transform: translateY(-2px);
-    }
-
-    /* الأقسام العامة */
-    section {
-      padding: 56px 0;
-    }
+    section { padding: 48px 0; }
 
     .section-title {
       text-align: center;
-      margin-bottom: 34px;
+      margin-bottom: 28px;
     }
 
     .section-title h2 {
-      font-size: 1.85rem;
+      font-size: 1.75rem;
       font-weight: 800;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .section-title p {
       color: var(--muted);
-      font-size: 0.98rem;
+      font-size: 0.94rem;
     }
 
-    /* الشبكة والبطاقات */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+      gap: 18px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
-      transition: 0.25s;
-    }
-
-    .card:hover {
-      background: var(--surface-hover);
-      border-color: rgba(0, 212, 255, 0.4);
-      transform: translateY(-4px);
+      padding: 22px;
     }
 
     .card h3 {
-      font-size: 1.2rem;
+      font-size: 1.12rem;
       font-weight: 700;
       margin-bottom: 10px;
       color: var(--primary);
@@ -237,12 +219,12 @@
 
     .card p, .card li {
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
     .card ul {
       list-style: none;
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
     .card ul li::before {
@@ -251,10 +233,9 @@
       font-weight: bold;
     }
 
-    /* قسم الشهادات */
     .cert-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 16px;
     }
 
@@ -263,219 +244,288 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px;
-      text-align: center;
-      transition: 0.25s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .cert-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-3px);
+    .cert-issuer {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
     }
 
     .cert-card h4 {
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.4;
     }
 
-    .cert-card span {
-      font-size: 0.85rem;
-      color: var(--primary);
-      display: block;
-      margin-bottom: 10px;
+    .cert-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      word-break: break-word;
     }
 
     .cert-link {
-      font-size: 0.88rem;
+      align-self: flex-start;
+      font-size: 0.85rem;
       color: var(--text);
       text-decoration: none;
       border-bottom: 1px dashed var(--primary);
-      padding-bottom: 2px;
     }
 
-    /* قسم التواصل */
     .contact-box {
       background: linear-gradient(135deg, #0f1a2e 0%, #0b2239 100%);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 40px 24px;
+      padding: 36px 22px;
       text-align: center;
-    }
-
-    .contact-box h2 {
-      font-size: 1.8rem;
-      margin-bottom: 10px;
     }
 
     .contact-box p {
       color: var(--muted);
-      margin-bottom: 24px;
+      margin: 8px 0 20px;
     }
 
     footer {
       text-align: center;
-      padding: 24px 0;
+      padding: 22px 0;
       border-top: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 24px;
+      font-size: 0.88rem;
     }
   </style>
 </head>
 <body>
 
-  <!-- الشريط العلوي -->
   <header>
     <div class="container">
       <nav>
         <a href="#" class="brand">
-          <!-- ضع صورة الشعار في نفس المجلد باسم logo.png -->
-          <img src="logo.png" alt="Logo" class="brand-logo" onerror="this.style.display='none'" />
-          أشرف <span>Tech</span>
+          <img src="1798581424426.png" alt="Ashraf Amen Logo" class="brand-logo" onerror="this.style.display='none'" />
+          Ashraf <span>Tech</span>
         </a>
-        <div class="nav-links">
-          <a href="#skills">الخبرات</a>
-          <a href="#portfolio">معرض الأعمال</a>
-          <a href="#certificates">الشهادات</a>
-          <a href="#contact">تواصل معي</a>
+        <div class="nav-right">
+          <div class="nav-links">
+            <a href="#skills" data-ar="الخبرات" data-en="Skills">الخبرات</a>
+            <a href="#portfolio" data-ar="المجالات" data-en="Services">المجالات</a>
+            <a href="#certificates" data-ar="الشهادات" data-en="Certificates">الشهادات</a>
+            <a href="#contact" data-ar="تواصل معي" data-en="Contact">تواصل معي</a>
+          </div>
+          <button type="button" class="lang-btn" id="langToggle" onclick="toggleLang()">EN</button>
         </div>
       </nav>
     </div>
   </header>
 
-  <!-- الواجهة الرئيسية -->
   <section class="hero">
     <div class="container">
-      <div class="badge">متاح للفرص الوظيفية والمشاريع التقنية</div>
-      <h1>أشرف <span>|</span> فني صيانة وإلكترونيات ومصمم UI</h1>
-      <p>
-        متخصص في تشخيص وصيانة الهواتف الذكية (Apple، Samsung، Xiaomi)، تصوير المنتجات التجاري،
-        تصميم واجهات التطبيقات، مع خبرة عملية في المبيعات وخدمة العملاء.
+      <div class="badge" data-ar="الرياض، السعودية • متاح للفرص الوظيفية والمشاريع" data-en="Riyadh, Saudi Arabia • Open to Roles & Projects">
+        الرياض، السعودية • متاح للفرص الوظيفية والمشاريع
+      </div>
+      <h1 data-ar="Ashraf Amen <span>|</span> فني صيانة وإلكترونيات ومصمم UI" data-en="Ashraf Amen <span>|</span> Electronics Technician & UI Designer">
+        Ashraf Amen <span>|</span> فني صيانة وإلكترونيات ومصمم UI
+      </h1>
+      <p data-ar="تشخيص وصيانة الهواتف الذكية (iPhone، Samsung، Android: Huawei، Vivo، Oppo، Xiaomi، Tecno، Itel)، تصوير منتجات تجاري، تصميم واجهات تطبيقات، ودعم فني ومبيعات." data-en="Smartphone diagnostics & repair (iPhone, Samsung, Android: Huawei, Vivo, Oppo, Xiaomi, Tecno, Itel), commercial product photography, UI design, tech support & retail sales.">
+        تشخيص وصيانة الهواتف الذكية (iPhone، Samsung، Android: Huawei، Vivo، Oppo، Xiaomi، Tecno، Itel)، تصوير منتجات تجاري، تصميم واجهات تطبيقات، ودعم فني ومبيعات.
       </p>
       <div class="hero-actions">
-        <!-- استبدل الرابط برابط ملف السيرة الذاتية PDF من Google Drive -->
-        <a href="ضع-رابط-السيرة-الذاتية-هنا" target="_blank" class="btn btn-primary">تحميل السيرة الذاتية (CV)</a>
-        <a href="#contact" class="btn btn-outline">تواصل معي</a>
+        <a href="cv.pdf" target="_blank" class="btn btn-primary" data-ar="تحميل السيرة الذاتية (CV)" data-en="Download CV (PDF)">تحميل السيرة الذاتية (CV)</a>
+        <a href="https://wa.me/966537285415?s=t" target="_blank" class="btn btn-outline" data-ar="تواصل واتساب" data-en="WhatsApp">تواصل واتساب</a>
       </div>
     </div>
   </section>
 
-  <!-- قسم الخبرات والمهارات -->
   <section id="skills">
     <div class="container">
       <div class="section-title">
-        <h2>الخبرات والمهارات</h2>
-        <p>خبرة عملية تجمع بين التقنية، الإبداع البصري، والتعامل مع العملاء</p>
+        <h2 data-ar="الخبرات والمهارات" data-en="Core Skills & Experience">الخبرات والمهارات</h2>
+        <p data-ar="خبرة عملية في الصيانة والمبيعات والتسويق الرقمي والواجهات" data-en="Hands-on experience across repair, retail sales, digital marketing, and UI">خبرة عملية في الصيانة والمبيعات والتسويق الرقمي والواجهات</p>
       </div>
       <div class="grid-3">
         <div class="card">
-          <h3>صيانة وبرمجة الهواتف</h3>
+          <h3 data-ar="صيانة وبرمجة الهواتف" data-en="Mobile Repair & Diagnostics">صيانة وبرمجة الهواتف</h3>
           <ul>
-            <li>استبدال الشاشات الكاملة والزجاج الأمامي</li>
-            <li>تغيير البطاريات ومنافذ الشحن</li>
-            <li>إصلاح أعطال اللوحة الأم (IC)</li>
-            <li>خبرة بأجهزة Apple وSamsung وXiaomi</li>
+            <li data-ar="تشخيص أعطال الهاردوير والسوفتوير" data-en="Hardware & software troubleshooting">تشخيص أعطال الهاردوير والسوفتوير</li>
+            <li data-ar="أجهزة iPhone وSamsung وAndroid المتنوعة" data-en="iPhone, Samsung & Android devices">أجهزة iPhone وSamsung وAndroid المتنوعة</li>
+            <li data-ar="استشارات ومقارنة مواصفات الأجهزة" data-en="Device comparison & tech advisory">استشارات ومقارنة مواصفات الأجهزة</li>
           </ul>
         </div>
         <div class="card">
-          <h3>تصوير المنتجات وتصميم UI</h3>
+          <h3 data-ar="تصوير المنتجات وتصميم UI" data-en="Product Photo & UI Design">تصوير المنتجات وتصميم UI</h3>
           <ul>
-            <li>تصوير تجاري احترافي للمنتجات بالجوال</li>
-            <li>تصميم واجهات تطبيقات ومواقع عصرية</li>
-            <li>إدارة المحتوى لمنصات التواصل الاجتماعي</li>
-            <li>تطوير مشاريع الويب والتجارة الإلكترونية</li>
+            <li data-ar="تصوير منتجات تجاري وإدارة محتوى" data-en="Commercial product shots & social media">تصوير منتجات تجاري وإدارة محتوى</li>
+            <li data-ar="تصميم واجهات تطبيقات ومواقع" data-en="Mobile app & web UI design">تصميم واجهات تطبيقات ومواقع</li>
+            <li data-ar="تنظيم العمل وتكامل الأدوات الرقمية" data-en="Workflow organization & digital tools">تنظيم العمل وتكامل الأدوات الرقمية</li>
           </ul>
         </div>
         <div class="card">
-          <h3>المبيعات وخدمة العملاء</h3>
+          <h3 data-ar="المبيعات وخدمة العملاء" data-en="Sales & Customer Service">المبيعات وخدمة العملاء</h3>
           <ul>
-            <li>خبرة في متاجر الإلكترونيات والعمل السريع</li>
-            <li>إقناع العملاء وترشيح الحلول المناسبة</li>
-            <li>تنظيم العمل وتحقيق الأهداف اليومية</li>
-            <li>تواصل احترافي مع الشركات والمتاجر</li>
+            <li data-ar="خبرة عملية في متاجر الإلكترونيات" data-en="Electronics retail & fast-paced floors">خبرة عملية في متاجر الإلكترونيات</li>
+            <li data-ar="إقناع العملاء وترشيح الحلول المناسبة" data-en="Consultative selling & client care">إقناع العملاء وترشيح الحلول المناسبة</li>
+            <li data-ar="تواصل مهني مع الشركات والمتاجر" data-en="Professional B2B & store communication">تواصل مهني مع الشركات والمتاجر</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- قسم معرض الأعمال -->
   <section id="portfolio">
     <div class="container">
       <div class="section-title">
-        <h2>معرض الأعمال</h2>
-        <p>نماذج من مشاريعي في الصيانة، التصوير التجاري، وتصميم الواجهات</p>
+        <h2 data-ar="نطاق الأعمال والخدمات" data-en="Service Scope">نطاق الأعمال والخدمات</h2>
+        <p data-ar="سيتم إضافة صور الأعمال الفعلية فور تجهيزها" data-en="Actual project visuals will be added as prepared">سيتم إضافة صور الأعمال الفعلية فور تجهيزها</p>
       </div>
       <div class="grid-3">
         <div class="card">
-          <h3>صيانة الأجهزة الذكية</h3>
-          <p>توثيق عمليات إصلاح دقيقة لشاشات وبطاريات وأعطال لوحات الهواتف بجودة عالية وسرعة تنفيذ.</p>
+          <h3 data-ar="صيانة وتشخيص الأجهزة" data-en="Device Diagnostics & Repair">صيانة وتشخيص الأجهزة</h3>
+          <p data-ar="معالجة الأعطال البرمجية والمادية لهواتف iPhone وSamsung وAndroid." data-en="Hardware and software diagnostics for iPhone, Samsung, and Android.">معالجة الأعطال البرمجية والمادية لهواتف iPhone وSamsung وAndroid.</p>
         </div>
         <div class="card">
-          <h3>تصوير المنتجات التجاري</h3>
-          <p>لقطات تسويقية واضحة وجذابة للإلكترونيات والمنتجات لرفع مبيعات المتاجر على الإنترنت.</p>
+          <h3 data-ar="التصوير التجاري والمحتوى" data-en="Commercial Media">التصوير التجاري والمحتوى</h3>
+          <p data-ar="إنتاج صور منتجات وإدارة حسابات اجتماعية لدعم مبيعات المتاجر." data-en="Product imagery and social media content for retail growth.">إنتاج صور منتجات وإدارة حسابات اجتماعية لدعم مبيعات المتاجر.</p>
         </div>
         <div class="card">
-          <h3>واجهات UI ومتجر إلكتروني</h3>
-          <p>تصميم واجهة متجر إلكتروني عصري للإلكترونيات متجاوب مع شاشات الجوال وسهل التصفح.</p>
+          <h3 data-ar="الواجهات والدعم التقني" data-en="UI & Tech Support">الواجهات والدعم التقني</h3>
+          <p data-ar="تصميم واجهات وتقديم دعم فني واستشارات مبيعات إلكترونية." data-en="UI layouts, technical support, and electronics sales consulting.">تصميم واجهات وتقديم دعم فني واستشارات مبيعات إلكترونية.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- قسم الشهادات -->
   <section id="certificates">
     <div class="container">
       <div class="section-title">
-        <h2>الشهادات والاعتمادات</h2>
-        <p>أكثر من 70 شهادة وشارة تدريبية من منصات عالمية معتمدة</p>
+        <h2 data-ar="الشهادات والاعتمادات" data-en="Certificates & Badges">الشهادات والاعتمادات</h2>
+        <p data-ar="شهادات وشارات موثقة من منصات عالمية" data-en="Verified certificates and badges from global platforms">شهادات وشارات موثقة من منصات عالمية</p>
       </div>
+
       <div class="cert-grid">
         <div class="cert-card">
-          <h4>Google Skills & Cloud</h4>
-          <span>السحابة والذكاء الاصطناعي والأمن السيبراني</span>
-          <a href="ضع-رابط-مجلد-الشهادات-هنا" target="_blank" class="cert-link">عرض الشهادات</a>
+          <div>
+            <div class="cert-issuer">IBM SkillsBuild</div>
+            <h4>Cybersecurity Fundamentals</h4>
+            <div class="cert-meta">Issued: Dec 08, 2026</div>
+          </div>
+          <a href="https://www.credly.com/badges/4a34e8dc-37ab-4659-93d5-1508c5096f82" target="_blank" class="cert-link">Verify on Credly</a>
         </div>
+
         <div class="cert-card">
-          <h4>HP LIFE</h4>
-          <span>إدارة الأعمال والمبيعات وريادة الأعمال</span>
-          <a href="ضع-رابط-مجلد-الشهادات-هنا" target="_blank" class="cert-link">عرض الشهادات</a>
+          <div>
+            <div class="cert-issuer">HubSpot Academy</div>
+            <h4>Social Media Marketing II Certified</h4>
+            <div class="cert-meta">Dec 8, 2026 – Jan 6, 2029 • ID: 0766510cdcfb462dac5ee8f5121ca0ad</div>
+          </div>
+          <a href="#contact" class="cert-link">Certification ID</a>
         </div>
+
         <div class="cert-card">
-          <h4>Samsung</h4>
-          <span>التقنية والصيانة والمهارات الرقمية</span>
-          <a href="ضع-رابط-مجلد-الشهادات-هنا" target="_blank" class="cert-link">عرض الشهادات</a>
+          <div>
+            <div class="cert-issuer">Google Cloud</div>
+            <h4>Create Your First Gemini Application</h4>
+            <div class="cert-meta">AI Skill Badge • Introductory</div>
+          </div>
+          <a href="#contact" class="cert-link">Skill Badge</a>
         </div>
+
         <div class="cert-card">
-          <h4>UniAthena & TikTok Academy</h4>
-          <span>التسويق الرقمي وتطوير المهارات</span>
-          <a href="ضع-رابط-مجلد-الشهادات-هنا" target="_blank" class="cert-link">عرض الشهادات</a>
+          <div>
+            <div class="cert-issuer">HP LIFE / HP Foundation</div>
+            <h4>Introduction to Cybersecurity Awareness</h4>
+            <div class="cert-meta">11/27/2026 • Serial: 1549a031-d643-40dc-b2b8-c80acd2c5df9</div>
+          </div>
+          <a href="#contact" class="cert-link">Serial Verified</a>
+        </div>
+
+        <div class="cert-card">
+          <div>
+            <div class="cert-issuer">HP LIFE / HP Foundation</div>
+            <h4>IT for Business Success</h4>
+            <div class="cert-meta">11/28/2026 • Serial: 13104f33-cc4b-4c4f-9e2c-bd4ab9c6770a</div>
+          </div>
+          <a href="#contact" class="cert-link">Serial Verified</a>
+        </div>
+
+        <div class="cert-card">
+          <div>
+            <div class="cert-issuer">HP LIFE / HP Foundation</div>
+            <h4>Selling Online</h4>
+            <div class="cert-meta">11/27/2026 • Serial: 9ceb5e06-cc07-4d80-aadb-2ce976801aca</div>
+          </div>
+          <a href="#contact" class="cert-link">Serial Verified</a>
+        </div>
+
+        <div class="cert-card">
+          <div>
+            <div class="cert-issuer">HP LIFE / HP Foundation</div>
+            <h4>Social Media Marketing</h4>
+            <div class="cert-meta">11/28/2026 • Serial: 2c9a7c55-ce16-48d5-9e2c-58f31bb6cd9b</div>
+          </div>
+          <a href="#contact" class="cert-link">Serial Verified</a>
+        </div>
+
+        <div class="cert-card">
+          <div>
+            <div class="cert-issuer">HP LIFE / HP Foundation</div>
+            <h4>Strategic Planning in the AI Age</h4>
+            <div class="cert-meta">11/27/2026 • Serial: c0a701d2-bb52-44dd-9cdf-00d8750da4df</div>
+          </div>
+          <a href="#contact" class="cert-link">Serial Verified</a>
+        </div>
+
+        <div class="cert-card">
+          <div>
+            <div class="cert-issuer">UniAthena & CIQ (UK)</div>
+            <h4>Basics of Occupational Safety</h4>
+            <div class="cert-meta">Dec 07, 2026 • Blockchain ID: 7570-2559-6945</div>
+          </div>
+          <a href="#contact" class="cert-link">Blockchain ID</a>
+        </div>
+
+        <div class="cert-card">
+          <div>
+            <div class="cert-issuer">UniAthena & CIQ (UK)</div>
+            <h4>Basics of E-Supply Chain</h4>
+            <div class="cert-meta">Dec 09, 2026 • Blockchain ID: 8979-6086-8247</div>
+          </div>
+          <a href="#contact" class="cert-link">Blockchain ID</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- قسم التواصل -->
   <section id="contact">
     <div class="container">
       <div class="contact-box">
-        <h2>تواصل معي الآن</h2>
-        <p>يسعدني التواصل مع الشركات والمتاجر لفرص العمل، الصيانة، أو المشاريع الرقمية.</p>
+        <h2 data-ar="تواصل معي" data-en="Get in Touch">تواصل معي</h2>
+        <p>Riyadh, Saudi Arabia • +966537285415 • tech.advanced1.8.a@gmail.com</p>
         <div class="hero-actions">
-          <!-- استبدل الرقم برقمك الدولي بدون + أو أصفار -->
-          <a href="https://wa.me/966XXXXXXXXX" target="_blank" class="btn btn-primary">تواصل واتساب</a>
-          <a href="ضع-رابط-لينكدإن-هنا" target="_blank" class="btn btn-outline">حساب LinkedIn</a>
-          <a href="mailto:example@email.com" class="btn btn-outline">البريد الإلكتروني</a>
+          <a href="https://wa.me/966537285415?s=t" target="_blank" class="btn btn-primary">WhatsApp</a>
+          <a href="https://www.linkedin.com/in/ashraf-ameen-6136a6451" target="_blank" class="btn btn-outline">LinkedIn</a>
+          <a href="mailto:tech.advanced1.8.a@gmail.com" class="btn btn-outline">Email</a>
         </div>
       </div>
     </div>
   </section>
 
   <footer>
-    <div class="container">
-      © 2026 أشرف Tech — جميع الحقوق محفوظة
-    </div>
+    <div class="container">© 2026 Ashraf Tech</div>
   </footer>
+
+  <script>
+    let currentLang = 'ar';
+    function toggleLang() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langToggle').textContent = currentLang === 'ar' ? 'EN' : 'AR';
+      document.querySelectorAll('[data-ar]').forEach(el => {
+        el.innerHTML = el.getAttribute('data-' + currentLang);
+      });
+    }
+  </script>
 
 </body>
 </html>
