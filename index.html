@@ -3,431 +3,426 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ashraf Amen | فني صيانة وإلكترونيات ومصمم UI</title>
+  <title>Ashraf Tech | Ashraf Amen — Repair, UI & Growth</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070d19;
-      --surface: #0f1a2e;
-      --surface-hover: #152542;
-      --primary: #00d4ff;
-      --text: #f1f5f9;
+      --bg: #05080f;
+      --surface: #0c1322;
+      --surface-2: #121c31;
+      --border: rgba(56, 189, 248, 0.18);
+      --accent: #38bdf8;
+      --accent-2: #0ea5e9;
+      --text: #f8fafc;
       --muted: #94a3b8;
-      --border: rgba(0, 212, 255, 0.18);
-      --radius: 16px;
+      --radius: 18px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
     html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
-    .container { width: 92%; max-width: 1120px; margin: 0 auto; }
-
-    /* شريط تقدم التمرير العلوي */
-    .scroll-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 3px;
-      z-index: 200;
-      background: rgba(255, 255, 255, 0.05);
-    }
-    .scroll-progress__bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #00d4ff, #38bdf8);
-      box-shadow: 0 0 12px rgba(0, 212, 255, 0.7);
-      transition: width 0.08s linear;
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
     }
 
-    /* الهيدر وتفاعله عند النزول */
+    .container { width: 92%; max-width: 1080px; margin: 0 auto; }
+
+    /* شريط التقدم */
+    .progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 300;
+      background: linear-gradient(90deg, var(--accent), #818cf8);
+    }
+
+    /* الهيدر */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(7, 13, 25, 0.78);
-      backdrop-filter: blur(10px);
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(5, 8, 15, 0.82);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      transition: background 0.25s ease, box-shadow 0.25s ease, padding 0.25s ease;
     }
-    header.is-scrolled {
-      background: rgba(7, 13, 25, 0.96);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 0; gap: 12px;
     }
-    nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 12px; flex-wrap: wrap; transition: padding 0.25s ease; }
-    header.is-scrolled nav { padding: 8px 0; }
-
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; color: var(--text); text-decoration: none; }
-    .brand span { color: var(--primary); }
-    .brand-logo { width: 40px; height: 40px; border-radius: 10px; object-fit: contain; background: #fff; padding: 3px; border: 1px solid var(--border); }
-
-    .nav-right { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .nav-links { display: flex; gap: 14px; flex-wrap: wrap; }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 600;
-      position: relative;
-      padding-bottom: 2px;
-      transition: color 0.2s ease;
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--text); font-weight: 800; font-size: 1.05rem;
     }
-    .nav-links a:hover,
-    .nav-links a.active { color: var(--primary); }
-    .nav-links a.active::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -3px;
-      height: 2px;
-      border-radius: 99px;
-      background: var(--primary);
+    .brand img {
+      width: 36px; height: 36px; border-radius: 10px;
+      object-fit: contain; background: #fff; padding: 3px;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 0.9rem;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: 0.2s ease;
+    }
+    .btn-primary { background: var(--text); color: #05080f; }
+    .btn-primary:hover { background: var(--accent); color: #05080f; }
+    .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .menu-btn {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      font-size: 1.2rem; cursor: pointer;
     }
 
-    .lang-btn { background: var(--surface); color: var(--primary); border: 1px solid var(--primary); border-radius: 10px; padding: 6px 12px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    /* القائمة الجانبية */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65);
+      display: none; z-index: 400;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed; top: 0; right: -320px; width: 300px; max-width: 88vw; height: 100%;
+      background: var(--surface); border-left: 1px solid var(--border);
+      padding: 22px; z-index: 500; transition: right 0.25s ease;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    html[dir="ltr"] .drawer { right: auto; left: -320px; border-left: none; border-right: 1px solid var(--border); transition: left 0.25s ease; }
+    .drawer.open { right: 0; }
+    html[dir="ltr"] .drawer.open { left: 0; }
+    .drawer a {
+      padding: 12px; border-radius: 12px; color: var(--text); text-decoration: none;
+      background: var(--surface-2); font-weight: 700;
+    }
 
-    /* Hero مع Parallax خفيف */
+    /* Hero */
     .hero {
-      position: relative;
-      padding: 68px 0 52px;
-      text-align: center;
-      overflow: hidden;
+      position: relative; padding: 56px 0 36px; text-align: center;
+      background: radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, 0.24), transparent 62%);
     }
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: -40px 0 0;
-      background: radial-gradient(circle at 50% 0%, rgba(0, 212, 255, 0.2), transparent 60%);
-      transform: translateY(var(--hero-shift, 0px));
-      pointer-events: none;
-      z-index: 0;
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid var(--border);
+      color: var(--accent); font-size: 0.85rem; font-weight: 700; margin-bottom: 14px;
     }
-    .hero .container { position: relative; z-index: 1; }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.18; margin-bottom: 14px; }
+    .hero p { max-width: 680px; margin: 0 auto 24px; color: var(--muted); font-size: 1rem; }
 
-    .badge { display: inline-block; padding: 6px 16px; border-radius: 999px; background: rgba(0, 212, 255, 0.1); border: 1px solid var(--border); color: var(--primary); font-size: 0.88rem; font-weight: 700; margin-bottom: 16px; }
-    .hero h1 { font-size: clamp(1.85rem, 4.5vw, 2.9rem); font-weight: 800; line-height: 1.3; margin-bottom: 14px; }
-    .hero h1 span { color: var(--primary); }
-    .hero p { max-width: 760px; margin: 0 auto 24px; color: var(--muted); font-size: 1.03rem; }
-    .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    /* صندوق الاستعلام التفاعلي مثل الفيديو */
+    .prompt-box {
+      max-width: 640px; margin: 0 auto 18px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 14px; text-align: right;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+    html[dir="ltr"] .prompt-box { text-align: left; }
+    .prompt-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .prompt-input {
+      flex: 1; min-width: 200px; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 0.95rem;
+    }
+    .prompt-result {
+      margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+      background: var(--surface-2); color: var(--accent); font-size: 0.9rem; display: none;
+    }
+    .chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+    .chip {
+      padding: 7px 14px; border-radius: 999px; background: var(--surface);
+      border: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; cursor: pointer;
+    }
+    .chip.active, .chip:hover { color: var(--text); border-color: var(--accent); background: var(--surface-2); }
 
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 22px; border-radius: 12px; font-weight: 700; font-size: 0.95rem; text-decoration: none; border: none; cursor: pointer; transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease; }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: var(--primary); color: #06101f; }
-    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    /* شريط الإحصائيات */
+    .stats {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+      padding: 20px 0 44px; border-bottom: 1px solid var(--border);
+    }
+    @media (min-width: 720px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; text-align: center;
+    }
+    .stat strong { display: block; font-size: 1.65rem; font-weight: 800; color: var(--accent); }
+    .stat span { color: var(--muted); font-size: 0.86rem; }
 
-    section { padding: 52px 0; }
-    .section-title { text-align: center; margin-bottom: 28px; }
-    .section-title h2 { font-size: 1.75rem; font-weight: 800; margin-bottom: 6px; }
-    .section-title p { color: var(--muted); font-size: 0.94rem; }
+    /* الأقسام */
+    section { padding: 54px 0; }
+    .sec-head { text-align: center; margin-bottom: 28px; }
+    .sec-head h2 { font-size: clamp(1.5rem, 3.5vw, 2.2rem); font-weight: 800; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); max-width: 650px; margin: 0 auto; }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease; }
-    .card:hover { background: var(--surface-hover); border-color: rgba(0, 212, 255, 0.45); transform: translateY(-4px); }
-    .card h3 { font-size: 1.12rem; font-weight: 700; margin-bottom: 10px; color: var(--primary); }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .card h3 { color: var(--accent); font-size: 1.1rem; margin-bottom: 10px; }
     .card p, .card li { color: var(--muted); font-size: 0.92rem; }
-    .card ul { list-style: none; margin-top: 6px; }
-    .card ul li::before { content: "• "; color: var(--primary); font-weight: bold; }
+    .card ul { list-style: none; display: grid; gap: 6px; }
 
-    .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
-    .cert-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; transition: transform 0.25s ease, border-color 0.25s ease; }
-    .cert-card:hover { transform: translateY(-3px); border-color: rgba(0, 212, 255, 0.45); }
-    .cert-issuer { font-size: 0.82rem; font-weight: 700; color: var(--primary); }
-    .cert-card h4 { font-size: 1rem; line-height: 1.4; }
-    .cert-meta { font-size: 0.8rem; color: var(--muted); word-break: break-word; }
-    .cert-link { align-self: flex-start; font-size: 0.85rem; color: var(--text); text-decoration: none; border-bottom: 1px dashed var(--primary); }
-
-    /* حركة الظهور عند التمرير */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px) scale(0.985);
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-      transition-delay: var(--delay, 0ms);
+    /* جدول / بطاقات الباقات */
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .plan {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 24px; display: flex; flex-direction: column; gap: 14px;
     }
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
+    .plan.featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .price { font-size: 2rem; font-weight: 800; }
+    .price small { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+    /* الأسئلة الشائعة */
+    .faq { display: grid; gap: 12px; max-width: 820px; margin: 0 auto; }
+    details {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 18px;
     }
+    summary { font-weight: 700; cursor: pointer; list-style: none; }
+    details p { margin-top: 10px; color: var(--muted); font-size: 0.93rem; }
 
-    .contact-box { background: linear-gradient(135deg, #0f1a2e 0%, #0b2239 100%); border: 1px solid var(--border); border-radius: 20px; padding: 36px 22px; text-align: center; }
-    .contact-box p { color: var(--muted); margin: 8px 0 20px; word-break: break-word; }
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(18px); transition: 0.55s ease; }
+    .reveal.show { opacity: 1; transform: none; }
 
-    /* زر العودة للأعلى */
-    .to-top {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #06101f;
-      border: none;
-      font-weight: 800;
-      font-size: 1.1rem;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0, 212, 255, 0.35);
-      opacity: 0;
-      transform: translateY(14px);
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      z-index: 150;
-    }
-    .to-top.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-
-    footer { text-align: center; padding: 22px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .reveal, .reveal.is-visible { opacity: 1; transform: none; transition: none; }
-      .hero::before { transform: none; }
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.9rem;
     }
   </style>
 </head>
 <body>
-  <div class="scroll-progress" aria-hidden="true">
-    <div class="scroll-progress__bar" id="progressBar"></div>
-  </div>
+  <div class="progress" id="progress"></div>
 
-  <header id="siteHeader">
-    <div class="container">
-      <nav>
-        <a href="#" class="brand">
-          <img src="1798581424426.png" alt="Ashraf Amen Logo" class="brand-logo" onerror="this.style.display='none'" />
-          Ashraf <span>Tech</span>
-        </a>
-        <div class="nav-right">
-          <div class="nav-links">
-            <a href="#skills" data-ar="الخبرات" data-en="Skills">الخبرات</a>
-            <a href="#portfolio" data-ar="المجالات" data-en="Services">المجالات</a>
-            <a href="#certificates" data-ar="الشهادات" data-en="Certificates">الشهادات</a>
-            <a href="#contact" data-ar="تواصل معي" data-en="Contact">تواصل معي</a>
-          </div>
-          <button type="button" class="lang-btn" id="langToggle" onclick="toggleLang()">EN</button>
-        </div>
-      </nav>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <img src="1798581424426.png" alt="Ashraf Tech" onerror="this.style.display='none'" />
+        <span dir="ltr">Ashraf Tech</span>
+      </a>
+      <div class="nav-actions">
+        <button class="btn btn-ghost" id="langBtn" onclick="toggleLang()">EN</button>
+        <a href="Ashraf_Ameen_2026-12-10.pdf" target="_blank" rel="noopener" class="btn btn-primary" data-ar="السيرة الذاتية" data-en="CV">السيرة الذاتية</a>
+        <button class="menu-btn" onclick="toggleDrawer(true)" aria-label="Menu">☰</button>
+      </div>
     </div>
   </header>
 
-  <section class="hero" id="heroSection">
+  <div class="drawer-backdrop" id="backdrop" onclick="toggleDrawer(false)"></div>
+  <aside class="drawer" id="drawer">
+    <button class="btn btn-ghost" onclick="toggleDrawer(false)">✕</button>
+    <a href="#services" onclick="toggleDrawer(false)" data-ar="الخدمات والخبرات" data-en="Services">الخدمات والخبرات</a>
+    <a href="#showcase" onclick="toggleDrawer(false)" data-ar="نطاق العمل" data-en="Showcase">نطاق العمل</a>
+    <a href="#packages" onclick="toggleDrawer(false)" data-ar="الباقات والتقدير" data-en="Packages">الباقات والتقدير</a>
+    <a href="#faq" onclick="toggleDrawer(false)" data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</a>
+    <a href="#contact" onclick="toggleDrawer(false)" data-ar="تواصل معي" data-en="Contact">تواصل معي</a>
+  </aside>
+
+  <section class="hero">
     <div class="container">
-      <div class="badge reveal" data-ar="الرياض، السعودية • متاح للفرص الوظيفية والمشاريع" data-en="Riyadh, Saudi Arabia • Open to Roles & Projects">
-        الرياض، السعودية • متاح للفرص الوظيفية والمشاريع
+      <div class="pill reveal" data-ar="الرياض • صيانة هواتف • UI • تصوير تجاري" data-en="Riyadh • Device Repair • UI • Product Media">
+        الرياض • صيانة هواتف • UI • تصوير تجاري
       </div>
-      <h1 class="reveal" data-ar="Ashraf Amen <span>|</span> فني صيانة وإلكترونيات ومصمم UI" data-en="Ashraf Amen <span>|</span> Electronics Technician & UI Designer">
-        Ashraf Amen <span>|</span> فني صيانة وإلكترونيات ومصمم UI
+      <h1 class="reveal" data-ar="Ashraf Amen — حلول صيانة وواجهات تبيع أكثر" data-en="Ashraf Amen — Repair, UI & Retail Growth">
+        Ashraf Amen — حلول صيانة وواجهات تبيع أكثر
       </h1>
-      <p class="reveal" data-ar="تشخيص وصيانة الهواتف الذكية (iPhone، Samsung، Android: Huawei، Vivo، Oppo، Xiaomi، Tecno، Itel)، تصوير منتجات تجاري، تصميم واجهات تطبيقات، ودعم فني ومبيعات." data-en="Smartphone diagnostics & repair (iPhone, Samsung, Android: Huawei, Vivo, Oppo, Xiaomi, Tecno, Itel), commercial product photography, UI design, tech support & retail sales.">
-        تشخيص وصيانة الهواتف الذكية (iPhone، Samsung، Android: Huawei، Vivo، Oppo، Xiaomi، Tecno، Itel)، تصوير منتجات تجاري، تصميم واجهات تطبيقات، ودعم فني ومبيعات.
+      <p class="reveal" data-ar="تشخيص وصيانة iPhone وSamsung وAndroid، تصميم واجهات تطبيقات ومواقع، تصوير منتجات تجاري، ودعم مبيعات المتاجر." data-en="iPhone, Samsung & Android diagnostics, mobile/web UI design, commercial product photography, and retail sales support.">
+        تشخيص وصيانة iPhone وSamsung وAndroid، تصميم واجهات تطبيقات ومواقع، تصوير منتجات تجاري، ودعم مبيعات المتاجر.
       </p>
-      <div class="hero-actions reveal">
-        <a href="Ashraf_Ameen_2026-12-10.pdf" target="_blank" rel="noopener" class="btn btn-primary" data-ar="تحميل السيرة الذاتية (CV)" data-en="Download CV (PDF)">تحميل السيرة الذاتية (CV)</a>
-        <a href="https://wa.me/966537285415?s=t" target="_blank" rel="noopener" class="btn btn-outline" data-ar="تواصل واتساب" data-en="WhatsApp">تواصل واتساب</a>
+
+      <div class="prompt-box reveal">
+        <div class="prompt-row">
+          <input id="askInput" class="prompt-input" type="text" placeholder="اكتب سؤالك: صيانة، واجهة سوبر ماركت، أو شهادة..." />
+          <button class="btn btn-primary" onclick="answerPrompt()" data-ar="اسأل Ashraf" data-en="Ask Ashraf">اسأل Ashraf</button>
+        </div>
+        <div class="prompt-result" id="askResult"></div>
+      </div>
+
+      <div class="chips reveal">
+        <button class="chip active" onclick="setTopic(this, 'repair')" data-ar="صيانة الهواتف" data-en="Repair">صيانة الهواتف</button>
+        <button class="chip" onclick="setTopic(this, 'ui')" data-ar="واجهات وPWA" data-en="UI & PWA">واجهات وPWA</button>
+        <button class="chip" onclick="setTopic(this, 'media')" data-ar="تصوير منتجات" data-en="Product Photo">تصوير منتجات</button>
+        <button class="chip" onclick="setTopic(this, 'certs')" data-ar="الشهادات" data-en="Certificates">الشهادات</button>
+      </div>
+
+      <div class="stats reveal">
+        <div class="stat"><strong>iOS / Android</strong><span data-ar="تشخيص وصيانة" data-en="Diagnostics & Repair">تشخيص وصيانة</span></div>
+        <div class="stat"><strong>UI + PWA</strong><span data-ar="واجهات سريعة للجوال" data-en="Fast Mobile Interfaces">واجهات سريعة للجوال</span></div>
+        <div class="stat"><strong>Credly</strong><span data-ar="شارات رقمية موثقة" data-en="Verified Badges">شارات رقمية موثقة</span></div>
+        <div class="stat"><strong>Riyadh</strong><span data-ar="جاهز للعمل والفرص" data-en="Open to Roles">جاهز للعمل والفرص</span></div>
       </div>
     </div>
   </section>
 
-  <section id="skills">
+  <section id="services">
     <div class="container">
-      <div class="section-title reveal">
-        <h2 data-ar="الخبرات والمهارات" data-en="Core Skills & Experience">الخبرات والمهارات</h2>
-        <p data-ar="خبرة عملية في الصيانة والمبيعات والتسويق الرقمي والواجهات" data-en="Hands-on experience across repair, retail sales, digital marketing, and UI">خبرة عملية في الصيانة والمبيعات والتسويق الرقمي والواجهات</p>
+      <div class="sec-head reveal">
+        <h2 data-ar="الخبرات الأساسية" data-en="Core Capabilities">الخبرات الأساسية</h2>
+        <p data-ar="دمج الخبرة الميدانية في الأجهزة مع الواجهات الرقمية والمبيعات" data-en="Combining hands-on device work with UI design and retail sales">دمج الخبرة الميدانية في الأجهزة مع الواجهات الرقمية والمبيعات</p>
       </div>
       <div class="grid-3">
         <div class="card reveal">
-          <h3 data-ar="صيانة وبرمجة الهواتف" data-en="Mobile Repair & Diagnostics">صيانة وبرمجة الهواتف</h3>
+          <h3 data-ar="صيانة وتشخيص الهواتف" data-en="Mobile Repair">صيانة وتشخيص الهواتف</h3>
           <ul>
-            <li data-ar="تشخيص أعطال الهاردوير والسوفتوير" data-en="Hardware & software troubleshooting">تشخيص أعطال الهاردوير والسوفتوير</li>
-            <li data-ar="أجهزة iPhone وSamsung وAndroid المتنوعة" data-en="iPhone, Samsung & Android devices">أجهزة iPhone وSamsung وAndroid المتنوعة</li>
-            <li data-ar="استشارات ومقارنة مواصفات الأجهزة" data-en="Device comparison & tech advisory">استشارات ومقارنة مواصفات الأجهزة</li>
+            <li>أعطال الهاردوير والسوفتوير (iPhone, Samsung, Xiaomi, Oppo, Vivo)</li>
+            <li>استشارات ومقارنة مواصفات للعملاء</li>
+            <li>سرعة فحص وتسليم واضح</li>
           </ul>
         </div>
         <div class="card reveal">
-          <h3 data-ar="تصوير المنتجات وتصميم UI" data-en="Product Photo & UI Design">تصوير المنتجات وتصميم UI</h3>
+          <h3 data-ar="تصميم UI وتجهيز PWA" data-en="UI & PWA Setup">تصميم UI وتجهيز PWA</h3>
           <ul>
-            <li data-ar="تصوير منتجات تجاري وإدارة محتوى" data-en="Commercial product shots & social media">تصوير منتجات تجاري وإدارة محتوى</li>
-            <li data-ar="تصميم واجهات تطبيقات ومواقع" data-en="Mobile app & web UI design">تصميم واجهات تطبيقات ومواقع</li>
-            <li data-ar="تنظيم العمل وتكامل الأدوات الرقمية" data-en="Workflow organization & digital tools">تنظيم العمل وتكامل الأدوات الرقمية</li>
+            <li>صفحات تعريفية وعروض متجاوبة</li>
+            <li>تجهيز Manifest وتجربة تثبيت على الجوال</li>
+            <li>تحسين وضوح الأزرار والسرعة</li>
           </ul>
         </div>
         <div class="card reveal">
-          <h3 data-ar="المبيعات وخدمة العملاء" data-en="Sales & Customer Service">المبيعات وخدمة العملاء</h3>
+          <h3 data-ar="التصوير التجاري والمبيعات" data-en="Media & Sales">التصوير التجاري والمبيعات</h3>
           <ul>
-            <li data-ar="خبرة عملية في متاجر الإلكترونيات" data-en="Electronics retail & fast-paced floors">خبرة عملية في متاجر الإلكترونيات</li>
-            <li data-ar="إقناع العملاء وترشيح الحلول المناسبة" data-en="Consultative selling & client care">إقناع العملاء وترشيح الحلول المناسبة</li>
-            <li data-ar="تواصل مهني مع الشركات والمتاجر" data-en="Professional B2B & store communication">تواصل مهني مع الشركات والمتاجر</li>
+            <li>تصوير منتجات تجاري بالهاتف</li>
+            <li>إدارة محتوى ودعم أرضية المتجر</li>
+            <li>تواصل مهني مع الشركات والعملاء</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="portfolio">
+  <section id="showcase">
     <div class="container">
-      <div class="section-title reveal">
-        <h2 data-ar="نطاق الأعمال والخدمات" data-en="Service Scope">نطاق الأعمال والخدمات</h2>
-        <p data-ar="سيتم إضافة صور الأعمال الفعلية فور تجهيزها" data-en="Actual project visuals will be added as prepared">سيتم إضافة صور الأعمال الفعلية فور تجهيزها</p>
+      <div class="sec-head reveal">
+        <h2 data-ar="الشهادات والروابط الموثقة" data-en="Credentials & Profiles">الشهادات والروابط الموثقة</h2>
+        <p data-ar="ملفات وشهادات قابلة للتحقق المباشر" data-en="Directly verifiable profiles and certifications">ملفات وشهادات قابلة للتحقق المباشر</p>
       </div>
       <div class="grid-3">
         <div class="card reveal">
-          <h3 data-ar="صيانة وتشخيص الأجهزة" data-en="Device Diagnostics & Repair">صيانة وتشخيص الأجهزة</h3>
-          <p data-ar="معالجة الأعطال البرمجية والمادية لهواتف iPhone وSamsung وAndroid." data-en="Hardware and software diagnostics for iPhone, Samsung, and Android.">معالجة الأعطال البرمجية والمادية لهواتف iPhone وSamsung وAndroid.</p>
+          <h3>Credly</h3>
+          <p>شارات رقمية موثقة تشمل IBM SkillsBuild وشركاء تقنيين.</p>
+          <br />
+          <a class="btn btn-ghost" href="https://www.credly.com/users/ashraf-ameen.f65ae48d" target="_blank" rel="noopener">فتح Credly</a>
         </div>
         <div class="card reveal">
-          <h3 data-ar="التصوير التجاري والمحتوى" data-en="Commercial Media">التصوير التجاري والمحتوى</h3>
-          <p data-ar="إنتاج صور منتجات وإدارة حسابات اجتماعية لدعم مبيعات المتاجر." data-en="Product imagery and social media content for retail growth.">إنتاج صور منتجات وإدارة حسابات اجتماعية لدعم مبيعات المتاجر.</p>
+          <h3>HubSpot Academy</h3>
+          <p>Social Media Marketing II Certified — ID: 0766510cdcfb462dac5ee8f5121ca0ad</p>
+          <br />
+          <a class="btn btn-ghost" href="#contact">طلب تحقق</a>
         </div>
         <div class="card reveal">
-          <h3 data-ar="الواجهات والدعم التقني" data-en="UI & Tech Support">الواجهات والدعم التقني</h3>
-          <p data-ar="تصميم واجهات وتقديم دعم فني واستشارات مبيعات إلكترونية." data-en="UI layouts, technical support, and electronics sales consulting.">تصميم واجهات وتقديم دعم فني واستشارات مبيعات إلكترونية.</p>
+          <h3>LinkedIn & CV</h3>
+          <p>ملف مهني محدث مع نسخة PDF للسيرة الذاتية.</p>
+          <br />
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/ashraf-ameen-6136a6451" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="certificates">
+  <section id="packages">
     <div class="container">
-      <div class="section-title reveal">
-        <h2 data-ar="الشهادات والاعتمادات" data-en="Certificates & Badges">الشهادات والاعتمادات</h2>
-        <p data-ar="شهادات وشارات موثقة من منصات عالمية" data-en="Verified certificates and badges from global platforms">شهادات وشارات موثقة من منصات عالمية</p>
+      <div class="sec-head reveal">
+        <h2 data-ar="نطاق التقدير للمتاجر المحلية" data-en="Local Store Scope Estimates">نطاق التقدير للمتاجر المحلية</h2>
+        <p data-ar="فصل واضح بين أتعاب التجهيز وبين الاشتراكات المستمرة للعميل" data-en="Clear separation between setup fees and ongoing client subscriptions">فصل واضح بين أتعاب التجهيز وبين الاشتراكات المستمرة للعميل</p>
       </div>
-      <div class="cert-grid">
-        <div class="cert-card reveal">
-          <div>
-            <div class="cert-issuer">Credly</div>
-            <h4>Verified Digital Badges Profile</h4>
-            <div class="cert-meta">IBM SkillsBuild & partner credentials</div>
-          </div>
-          <a href="https://www.credly.com/users/ashraf-ameen.f65ae48d" target="_blank" rel="noopener" class="cert-link">View Credly Profile</a>
+      <div class="pricing-grid">
+        <div class="plan reveal">
+          <h3>صفحة عروض + PWA</h3>
+          <div class="price">$300–$600 <small>/ إعداد</small></div>
+          <p>مناسبة لفرع واحد يريد واجهة عروض سريعة وتجربة تثبيت على الجوال.</p>
         </div>
-        <div class="cert-card reveal">
-          <div>
-            <div class="cert-issuer">HubSpot Academy</div>
-            <h4>Social Media Marketing II Certified</h4>
-            <div class="cert-meta">ID: 0766510cdcfb462dac5ee8f5121ca0ad</div>
-          </div>
-          <a href="#contact" class="cert-link">Request Verification</a>
+        <div class="plan featured reveal">
+          <h3>عروض + نقاط ولاء (أدوات جاهزة)</h3>
+          <div class="price">$600–$1,000 <small>/ إعداد</small></div>
+          <p>دمج واجهة عروض مع نظام نقاط ولاء بسيط واشتراكات شهرية مستقلة للعميل.</p>
         </div>
-        <div class="cert-card reveal">
-          <div>
-            <div class="cert-issuer">Google Cloud & Workspace</div>
-            <h4>AI, Gemini, Cloud & Security Badges</h4>
-            <div class="cert-meta">Completion & skill badges</div>
-          </div>
-          <a href="#contact" class="cert-link">Request Verification</a>
-        </div>
-        <div class="cert-card reveal">
-          <div>
-            <div class="cert-issuer">HP LIFE & UniAthena / CIQ</div>
-            <h4>Business, Marketing, Safety & Supply Chain</h4>
-            <div class="cert-meta">Verified serial & blockchain IDs</div>
-          </div>
-          <a href="#contact" class="cert-link">Request Verification</a>
+        <div class="plan reveal">
+          <h3>نظام متجر ودفع متكامل</h3>
+          <div class="price">Custom <small>/ حسب النطاق</small></div>
+          <p>يحتاج خوادم، بوابات دفع، مخزون لحظي، وفريقًا هندسيًا متكاملًا.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="contact">
+  <section id="faq">
     <div class="container">
-      <div class="contact-box reveal">
-        <h2 data-ar="تواصل معي" data-en="Get in Touch">تواصل معي</h2>
-        <p>Riyadh, Saudi Arabia • +966537285415 • ashraf.1.28.9.ve@gmail.com</p>
-        <div class="hero-actions">
-          <a href="https://wa.me/966537285415?s=t" target="_blank" rel="noopener" class="btn btn-primary">WhatsApp</a>
-          <a href="https://www.linkedin.com/in/ashraf-ameen-6136a6451" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
-          <a href="mailto:ashraf.1.28.9.ve@gmail.com?subject=Job%20Opportunity%20-%20Ashraf%20Tech" class="btn btn-outline">Email</a>
-          <button type="button" class="btn btn-outline" onclick="copyEmail()">Copy Email</button>
-        </div>
+      <div class="sec-head reveal">
+        <h2 data-ar="الأسئلة الشائعة" data-en="Quick Answers">الأسئلة الشائعة</h2>
+      </div>
+      <div class="faq">
+        <details class="reveal">
+          <summary>هل يناسب هذا الأسلوب متجرًا كبيرًا فيه دفع إلكتروني؟</summary>
+          <p>لا، الصفحات الثابتة وPWA البسيطة ممتازة للتعريف والعروض، أما الدفع والمخزون الكبير فيحتاجان خادمًا وبنية سحابية متكاملة.</p>
+        </details>
+        <details class="reveal">
+          <summary>كيف أتواصل مع أشرف مباشرة؟</summary>
+          <p>عبر واتساب (+966537285415) أو البريد الإلكتروني (ashraf.1.28.9.ve@gmail.com).</p>
+        </details>
       </div>
     </div>
   </section>
 
-  <footer>
-    <div class="container">© 2026 Ashraf Tech</div>
+  <footer id="contact">
+    <div class="container">
+      <p>Riyadh, Saudi Arabia • +966537285415 • ashraf.1.28.9.ve@gmail.com</p>
+      <br />
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <a class="btn btn-primary" href="https://wa.me/966537285415?s=t" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-ghost" href="mailto:ashraf.1.28.9.ve@gmail.com">Email</a>
+        <button class="btn btn-ghost" onclick="copyEmail()">Copy Email</button>
+      </div>
+      <p style="margin-top:16px;">© 2027 Ashraf Tech</p>
+    </div>
   </footer>
 
-  <button type="button" class="to-top" id="toTopBtn" aria-label="العودة للأعلى" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑</button>
-
   <script>
-    let currentLang = 'ar';
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    }, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); observer.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    function toggleDrawer(open) {
+      document.getElementById('drawer').classList.toggle('open', open);
+      document.getElementById('backdrop').classList.toggle('open', open);
+    }
+
+    function answerPrompt() {
+      const q = document.getElementById('askInput').value.trim();
+      const box = document.getElementById('askResult');
+      box.style.display = 'block';
+      box.textContent = q
+        ? `بخصوص "${q}": متاح لصيانة الأجهزة، تصميم الواجهات، وتجهيز عروض المتاجر عبر واتساب +966537285415.`
+        : 'اختر أحد المجالات بالأسفل أو اكتب سؤالك للتواصل السريع.';
+    }
+
+    const topicReplies = {
+      repair: 'تشخيص وصيانة iPhone وSamsung وAndroid مع استشارات شراء واضحة.',
+      ui: 'واجهات داكنة سريعة مع دعم PWA وتجهيز ملفات العرض.',
+      media: 'تصوير منتجات تجاري بالهاتف لدعم حسابات المتاجر.',
+      certs: 'ملف Credly وشهادات HubSpot وGoogle متاحة للتحقق.'
+    };
+    function setTopic(btn, key) {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      const box = document.getElementById('askResult');
+      box.style.display = 'block';
+      box.textContent = topicReplies[key];
+    }
+
+    let lang = 'ar';
     function toggleLang() {
-      currentLang = currentLang === 'ar' ? 'en' : 'ar';
-      document.documentElement.lang = currentLang;
-      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-      document.getElementById('langToggle').textContent = currentLang === 'ar' ? 'EN' : 'AR';
+      lang = lang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langBtn').textContent = lang === 'ar' ? 'EN' : 'AR';
       document.querySelectorAll('[data-ar]').forEach(el => {
-        el.innerHTML = el.getAttribute('data-' + currentLang);
+        el.textContent = el.getAttribute('data-' + lang);
       });
     }
 
     function copyEmail() {
       navigator.clipboard?.writeText('ashraf.1.28.9.ve@gmail.com');
       alert('Copied: ashraf.1.28.9.ve@gmail.com');
-    }
-
-    // تفاعلات التمرير: شريط التقدم + الهيدر + Parallax + زر العودة للأعلى
-    const progressBar = document.getElementById('progressBar');
-    const siteHeader = document.getElementById('siteHeader');
-    const heroSection = document.getElementById('heroSection');
-    const toTopBtn = document.getElementById('toTopBtn');
-    const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
-    const sections = navLinks
-      .map(link => document.querySelector(link.getAttribute('href')))
-      .filter(Boolean);
-
-    function handleScroll() {
-      const scrollTop = window.scrollY || window.pageYOffset;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-
-      progressBar.style.width = progress + '%';
-      siteHeader.classList.toggle('is-scrolled', scrollTop > 24);
-      toTopBtn.classList.toggle('is-visible', scrollTop > 420);
-
-      if (heroSection) {
-        const shift = Math.min(60, scrollTop * 0.18);
-        heroSection.style.setProperty('--hero-shift', shift + 'px');
-      }
-
-      let activeId = '';
-      for (const sec of sections) {
-        const top = sec.getBoundingClientRect().top;
-        if (top <= 180) activeId = '#' + sec.id;
-      }
-      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === activeId));
-    }
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-
-    // ظهور تدريجي للعناصر عند دخولها مجال الرؤية
-    const revealItems = document.querySelectorAll('.reveal');
-    revealItems.forEach((el, idx) => {
-      el.style.setProperty('--delay', ((idx % 4) * 70) + 'ms');
-    });
-
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
-      );
-      revealItems.forEach(el => observer.observe(el));
-    } else {
-      revealItems.forEach(el => el.classList.add('is-visible'));
     }
   </script>
 </body>
